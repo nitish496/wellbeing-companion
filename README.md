@@ -1,44 +1,30 @@
-# 💬 Wellbeing Companion
+# Wellbeing Companion
 
-**A small, beginner-built AI companion for a gentle check-in.** Built in Python with Gemini, one understandable step at a time.
+**A small terminal chat for a reflective check-in.**
 
-It listens, responds supportively, and stays in the conversation until you type `quit`. It remembers what you said earlier in the same chat, and forgets it when the chat ends.
+This Python learning project sends what you type to Gemini and displays a brief reply. The prompt asks the model to listen and ask one question at a time.
 
-## What it does
+`Python` · `Gemini` · `Terminal app`
 
-- Asks you to enter a message and sends it to Gemini.
-- Uses a short guide to encourage kind, reflective replies.
-- Hides your Gemini API key while you type it and does not save the key in the project.
-- Keeps the code small enough to explore and learn from.
+## Try it
 
-## Run it
+Use Python 3.11 or newer and a Gemini API key.
 
-Use Python 3.11 or newer. In a terminal opened in this folder, run:
-
-```bash
+```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-When asked, type your Gemini API key. The input is hidden. Type `quit` (or press Ctrl-C) to end the chat.
+The app hides the API key while you type it. Type `quit` or press Ctrl-C to leave the chat. It remembers what you said earlier in the same chat and forgets it when the chat ends. Each message is sent to Google Gemini along with the earlier ones, so use an example you are comfortable sharing while testing.
 
 To run the tests, which use a fake Gemini and need no key:
 
-```bash
+```sh
 python -m unittest
 ```
 
-## A note on wellbeing and privacy
+This is a learning project for general reflection. For medical or crisis support, contact an appropriate professional or local emergency service.
 
-This is a learning project, not a therapist, medical professional, or crisis service. It cannot diagnose or replace professional care. If you or someone else is in immediate danger, contact local emergency services or a trusted person.
-
-Messages you enter, along with the earlier messages in the same chat, are sent to the Gemini API to generate replies. Avoid sharing highly sensitive personal information. The API key is requested at runtime and is not written to the source files.
-
-## Project files
-
-- `main.py` — the chat loop and Gemini request
-- `test_main.py` — tests for the chat loop
-- `requirements.txt` — the Python package needed to run it
-- `.gitignore` — keeps virtual environments and local secret files out of Git
+[Chat loop](main.py) · [Dependencies](requirements.txt) · [MIT license](LICENSE)
